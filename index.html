@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<!-- saved from url=(0146)file:///C:/Users/bits0/OneDrive/Desktop/%EC%9D%B4%EC%8A%A4%ED%8A%B815%EA%B8%B0%20%ED%94%84%EB%A1%A0%ED%8A%B8/6.25/%ED%85%8C%EC%8A%A4%ED%8A%B8.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>테스트SNS</title>
+    
+    <style>
+        @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-display: swap;
+    }
+        @font-face {
+        font-family: 'Pretendard';
+        src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+    }
+    body {
+        font-family: 'Pretendard', sans-serif;
+        font-size: 15px; max-width: 1000vw; height: 100vh; box-sizing: border-box;
+    }
+    .header {
+        display: flex;
+        justify-content: start;
+        align-items: center; background-color: #fff;
+        gap: 10px; border: 1px solid white; width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    .logo {
+        padding-top: 10px; font-size: 1.3rem;
+    }
+    .search-box {
+        display: block;
+        border-radius: 9999px; width: 300px; height: 20px; margin-top: 2%;
+        padding-top: 10px; outline: none;
+    }
+    .search-box:focus {
+        border: 1px solid blue;
+    }
+    .toggle-switch {
+        display: none;
+    }
+    .toggle-label {
+        position: relative;
+        display: block;
+        width: 30px;
+        height: 20px;
+        background-color: #ccc;
+        margin-top: 15px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: bacground-color 0.3s ease;
+    }
+    .profile-icon {
+        margin-left: auto;
+    }
+    main {
+        display: grid;
+        grid-template-columns: 210px 1fr 290px;
+        gap: 5px;
+    }
+    .sidebar {
+        font-size: 1.1rem;
+        display: flex; width:150px; text-wrap: nowrap;
+        flex-direction: column;
+        position: sticky; top: 80px;
+    }
+    .right-side-bar {
+        list-style: none;
+        background-color: #ccc;
+        padding-left: 0; padding-top: 15px; padding-bottom: 15px; padding-right: 15px;
+    }
+    .right-side-bar li:first-child::before {
+        content: '|';
+        color: blue;
+        font-weight: 700;
+    }
+    .main-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        position: relative;
+        height: 40px; width: 100%; margin-left: 0;
+    }
+    .btn-feed {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+    .main-middle {
+        position: relative;
+        border: 1 solid black;
+        padding: 30px; height: 500px; width: 100px;
+        top: 0%;
+    }
+    .feed-top {
+        position: absolute;
+        display: flex;
+        overflow-x: auto;
+    }
+    .feed-icon {
+        width: 44px; height: 44px;
+    }
+    .gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+        position: absolute;
+        display: none;
+    }
+    .gallery img{
+        width: 150px; height: 250px;
+    }
+    .like {
+        display: flex;
+        flex-direction: column;
+        border-radius: 15px;
+        position: absolute;
+        display: none;
+    }
+    .main-bottom {
+    }
+    .feed-main-card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid black;
+        border-radius: 15px;
+        padding: 20px; width: 95%;
+    }
+    .card-img {
+        display: block;
+        border: 1px solid black;
+        padding: 80px; width: 70%;
+    }
+    .card-top {
+        font-weight: bold;
+        align-items: start;
+    }
+    .card-like {
+        font-size: 1rem; font-weight: bold;
+    }
+    .card-name {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: blue;
+    }
+    .card-message {
+        font-size: 0.85rem;
+        color: rgba(0, 0, 0, .8)
+    }
+    .friend-side-bar {
+        justify-content: center;
+        align-items: start;
+        list-style: none;
+    }
+    .flow-btn {}
+    @media (max-width: 1023px) {
+        .right-side-bar {display: none;}
+    }
+    @media (max-width: 767px) {
+        .sidebar {
+            display: none;
+        }
+    }
+        </style>
+</head>
+<body>
+    <header class="header">
+            <h3 class="logo">📸 SocialApp</h3>
+            <textarea class="search-box" placeholder="검색..."></textarea>
+        <div calss="toggle-box">
+            <input type="checkbox" class="toggle-switch" id="toggle">
+            <label class="toggle-label" for="toggle">
+            </label>
+        </div>
+        <div class="profile-icon">
+            <button class="bell-dropdown">🔔</button>
+            <button class="profile-dropdown">😊</button>
+        </div>
+        </header>
+    <main>
+        <nav class="sidebar">
+            <ul class="right-side-bar">
+                <li class="sidebar-home">🏠홈</li>
+                <li class="sidebar-new">➕새 글</li>
+                <li class="sidebar-msg">💬메시지</li>
+                <li class="sidebar-pf">👤프로필</li>
+            </ul>
+        </nav>
+        <div class="main-top">
+            <button class="btn-feed">피드</button>
+            <button class="btn-img">탐색</button>
+            <button class="btn-like">알림</button>
+        </div>
+        <nav class="friend-side-bar">
+            <ul>
+                <li>
+                    <div class="profile-img">⛺</div>
+                    초보캠퍼
+                    <button class="flow-btn">팔로우</button>
+                </li>
+                <li>
+                    <div class="profile-img">🍲</div>
+                    고독한 미식가
+                    <button class="flow-btn">팔로우</button>
+                </li>
+                <li>
+                    <div class="profile-img">🏋️</div>
+                    홈트장인
+                    <button class="flow-btn">팔로우</button>
+                </li>
+                <li><div class="profile-img">💻</div>
+                    AI챗봇제작자
+                    <button class="flow-btn">팔로우</button>
+                </li>
+            </ul>
+            </nav>
+        <div class="main-middle">
+            <section class="feed-in">
+            <figure class="feed-top">
+                <img src="./테스트SNS_files/saved_resource" alt="내 피드탭" class="feed-icon">
+                <figcaption>내 피드</figcaption>
+                <img src="./테스트SNS_files/saved_resource(1)" alt="캠핑탭" class="feed-icon">
+                <figcaption>캠핑</figcaption>
+                <img src="./테스트SNS_files/saved_resource(2)" alt="맛집탭" class="feed-icon">
+                <figcaption>맛집</figcaption>
+                <img src="./테스트SNS_files/saved_resource(3)" alt="여행탭" class="feed-icon">
+                <figcaption>여행</figcaption>
+                <img src="./테스트SNS_files/saved_resource(4)" alt="ai탭" class="feed-icon">
+                <figcaption>AI소식</figcaption>
+                <img src="./테스트SNS_files/saved_resource(5)" alt="운동탭" class="feed-icon">
+                <figcaption>운동</figcaption>
+                <img src="./테스트SNS_files/saved_resource(6)" alt="ai탭" class="feed-icon">
+                <figcaption>게임</figcaption>
+                <img src="./테스트SNS_files/saved_resource(7)" alt="ai탭" class="feed-icon">
+                <figcaption>주식</figcaption>
+            </figure>
+            </section>
+            <section class="gallery">
+                <img src="./테스트SNS_files/A1.webp" alt="Photo 1">
+                <img src="./테스트SNS_files/A2.webp" alt="Photo 2">
+                <img src="./테스트SNS_files/A3.webp" alt="Photo 3">
+                <img src="./테스트SNS_files/A4.webp" alt="Photo 4">
+                <img src="./테스트SNS_files/A5.webp" alt="Photo 5">
+                <img src="./테스트SNS_files/A6.webp" alt="Photo 6">
+                <img src="./테스트SNS_files/A7.webp" alt="Photo 7">
+                <img src="./테스트SNS_files/A8.webp" alt="Photo 8">
+                <img src="./테스트SNS_files/A9.webp" alt="Photo 9">
+                <img src="./테스트SNS_files/A10.webp" alt="Photo 10">
+                <img src="./테스트SNS_files/A12.webp" alt="Photo 11">
+                <img src="./테스트SNS_files/A13.webp" alt="Photo 12">
+            </section>
+            <section class="like">
+                <p class="like-you">1</p>
+                <p class="like-you">2</p>
+                <p class="like-you">3</p>
+                <p class="like-you">4</p>
+            </section>
+        </div>
+        <section class="main-bottom">
+            <div class="feed-main-card">
+                <div class="card-top">⛺초보캠퍼
+                    <button class="drop-down-plus">···</button>
+                <p>1시간 전</p>
+                </div>
+                <div class="card-img">⛺</div>
+                <span>♡</span>
+                <span>💬</span>
+                <span>↗</span>
+                <div class="feed-card">
+                    <p class="card-like">좋아요 92개</p>
+                    <span class="card-name">초보캠퍼</span>
+                    <span class="card-message">오늘은 캠핑장비를 구매하러 왔어요!</span>
+                </div>
+            </div>
+            <div class="feed-main-card">
+                <div class="card-top">⛺초보캠퍼
+                    <button class="drop-down-plus">···</button>
+                <p>1시간 전</p>
+                </div>
+                <div class="card-img">⛺</div>
+                <p>♡</p>
+                <p>💬</p>
+                <p>↗</p>
+                <div class="feed-card">
+                    <p class="card-like">좋아요 92개</p>
+                    <span class="card-name">초보캠퍼</span>
+                    <span class="card-message">오늘은 캠핑장비를 구매하러 왔어요!</span>
+                </div>
+            </div>
+            <div class="feed-main-card">
+                <div class="card-top">⛺초보캠퍼
+                    <button class="drop-down-plus">···</button>
+                <p>1시간 전</p>
+                </div>
+                <div class="card-img">⛺</div>
+                <p>♡</p>
+                <p>💬</p>
+                <p>↗</p>
+                <div class="feed-card">
+                    <p class="card-like">좋아요 92개</p>
+                    <span class="card-name">초보캠퍼</span>
+                    <span class="card-message">오늘은 캠핑장비를 구매하러 왔어요!</span>
+                </div>
+            </div>
+        </section>
+
+        
+        
+    </main>
+    <footer>
+    </footer>
+
+</body></html>
